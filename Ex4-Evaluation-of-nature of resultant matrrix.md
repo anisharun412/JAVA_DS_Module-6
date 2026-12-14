@@ -19,42 +19,39 @@ Developed by:
 RegisterNumber:  
 */
 
-
 import java.util.*;
+
 public class Main{
     public static void main(String[] args){
-        Scanner sc=new Scanner(System.in);
-    
-        int a=sc.nextInt();
-        int b=sc.nextInt();
-        int[][] row=new int[a][b];
-        int[][] col=new int[a][b];
-        int[][] res=new int[a][b];
-        for(int i=0;i<a;i++){
-            for(int j=0;j<b;j++){
-                row[i][j]=sc.nextInt();
-            }
+        Scanner sc = new Scanner(System.in);
+        
+        int r = sc.nextInt(), c = sc.nextInt();
+        int[][] mat1 = new int[r][c];
+        int[][] mat2 = new int[r][c];
+        
+        int[][] res = new int[r][c];
+        
+        for(int i=0; i<r; i++){
+            for(int j=0; j<c; j++)
+                mat1[i][j] = sc.nextInt();
         }
-    
-        for(int i=0;i<a;i++){
-            for(int j=0;j<b;j++){
-                col[i][j]=sc.nextInt();
-            }
-        }
-    
-        for(int i=0;i<a;i++){
-            for(int j=0;j<b;j++){
-                res[i][j]=row[i][j]+col[i][j];
-            }
-        }
-    
-        for(int i=0;i<a;i++){
-            for(int j=0;j<b;j++){
-                System.out.print(res[i][j]);
-                if(j<b-1){
-                    System.out.print(" ");
-                }
-            
+        
+        for(int i=0; i<r; i++)
+            for(int j=0; j<c; j++)
+                mat2[i][j] = sc.nextInt();
+        
+        boolean allOdd = true, allEven = true;
+        
+        for(int i=0; i<r; i++){
+            for(int j=0; j<c; j++){
+                res[i][j] = mat1[i][j] + mat2[i][j];
+                
+                if(res[i][j]%2==0)
+                    allOdd = false;
+                else
+                    allEven = false;
+                    
+                System.out.print(res[i][j] +" ");
             }
             System.out.println();
         }
@@ -63,8 +60,10 @@ public class Main{
 ```
 
 ## Output:
+<img width="832" height="763" alt="image" src="https://github.com/user-attachments/assets/ba228e44-586e-4dcb-8910-9800f543f516" />
 
-<img width="374" height="546" alt="513893364-6f43e89f-7342-4e0d-aefe-68099b7b7546" src="https://github.com/user-attachments/assets/8d1478ff-e92f-45ee-a59e-4b1d7d4056ea" />
+## Result:
+Thus, the java program to evaluate weather the given Matrix A has all odd numbers and Matrix B has all even numbers of the same dimension and find the nature of resultant matrrix is implemented successfully.
 
 ## Result:
 Thus, the java program to evaluate weather the given Matrix A has all odd numbers and Matrix B has all even numbers of the same dimension and find the nature of resultant matrrix is implemented successfully.
